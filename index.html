@@ -90,10 +90,6 @@ section .title:not(.show) .letter{opacity:0;transform:translate(var(--tx),var(--
 #battle .row:nth-child(2){padding-right:23%}
 /* resident (third member) */
 #resident{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;z-index:0}
-#resident .bg{position:absolute;inset:0;display:flex;justify-content:flex-end;overflow:clip}
-#resident .bg .image{width:50%;height:100%}
-#resident .bg picture{clip-path:inset(0);transition:transform 2.5s var(--io),clip-path 2.5s var(--io)}
-#resident:not(.show) .bg picture{transform:translate(100%);clip-path:inset(0 0 0 30%)}
 #resident .card{width:540rem;aspect-ratio:540/670}
 #resident .left{position:absolute;left:90rem;bottom:33vh;width:calc(100% - 90rem)}
 #resident .description{max-width:320rem}
@@ -187,7 +183,6 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
  .h1{font-size:39px}.h2{font-size:34px}.h3{font-size:16px}
  .mobile{display:block}
  #noise{display:none}
- #resident .bg{display:none}
  .header-video{filter:none!important;will-change:auto}
  #nav .items,#nav .nav-right>a,#footer{display:none}
  #main>*{position:fixed!important;inset:0;width:100%;height:100dvh!important;padding:0!important;margin:0}
@@ -302,8 +297,7 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
   </section>
 
   <section id="resident" class="member" data-scroll-item data-steps="1">
-   <div class="bg-fill"><img src="img/dmc-bg.jpg" alt=""></div>
-   <div class="bg"><div class="image" data-scroll-speed="-300"><picture><img src="img/dmc-bg.jpg" alt="QRBOY on the Technics stage at DMC Kazakhstan"></picture></div></div>
+   <div class="bg-fill"><img src="img/dmc-card.jpg" alt=""></div>
    <figure class="card"><img src="img/dmc-card.jpg" alt="QRBOY playing his DMC set"><video src="hero.mp4" muted loop playsinline></video><figcaption>DMC Kazakhstan 2026 · winning set</figcaption></figure>
    <div class="left">
     <span class="location mobile">(&nbsp;&nbsp;&nbsp;&nbsp;Open format · 2026&nbsp;&nbsp;&nbsp;&nbsp;)</span>
