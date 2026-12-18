@@ -187,6 +187,7 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
  .h1{font-size:39px}.h2{font-size:34px}.h3{font-size:16px}
  .mobile{display:block}
  #noise{display:none}
+ #resident .bg{display:none}
  .header-video{filter:none!important;will-change:auto}
  #nav .items,#nav .nav-right>a,#footer{display:none}
  #main>*{position:fixed!important;inset:0;width:100%;height:100dvh!important;padding:0!important;margin:0}
@@ -300,7 +301,7 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
    </div>
   </section>
 
-  <section id="resident" class="member" data-scroll-item data-steps="2">
+  <section id="resident" class="member" data-scroll-item data-steps="1">
    <div class="bg-fill"><img src="img/dmc-bg.jpg" alt=""></div>
    <div class="bg"><div class="image" data-scroll-speed="-300"><picture><img src="img/dmc-bg.jpg" alt="QRBOY on the Technics stage at DMC Kazakhstan"></picture></div></div>
    <figure class="card"><img src="img/dmc-card.jpg" alt="QRBOY playing his DMC set"><video src="hero.mp4" muted loop playsinline></video><figcaption>DMC Kazakhstan 2026 · winning set</figcaption></figure>
@@ -413,7 +414,7 @@ const mobileSetup=()=>{
  total=0;secs.forEach(s=>{s.vi=total;total+=+s.el.dataset.steps});
  const lab=$('#nav-mobile .lab div'),bar=$('#nav-mobile .track span');
  mUpdate=()=>{
-  secs.forEach(s=>{const n=+s.el.dataset.steps,act=vi>=s.vi&&vi<s.vi+n;s.el.classList.toggle('active',act);s.el.dataset.step=act?vi-s.vi:(vi<s.vi?0:n-1);
+  secs.forEach(s=>{const n=+s.el.dataset.steps,act=vi>=s.vi&&vi<s.vi+n,off=n===1&&s.el.classList.contains('member')?1:0;s.el.classList.toggle('active',act);s.el.dataset.step=act?vi-s.vi+off:(vi<s.vi?0:n-1+off);
    if(act&&!s.el._shown){s.el._shown=1;s.el.querySelectorAll('[data-scroll-item]').forEach(x=>x.classList.add('show'));if(s.el.id!=='header')s.el.querySelectorAll('.noise').forEach(x=>x._n.play(.5))}
    if(!act)s.el._shown=0});
   bar.style.transform=`scaleX(${vi/(total-1)})`;
