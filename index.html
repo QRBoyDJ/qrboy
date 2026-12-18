@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QRBOY — press kit</title>
+<meta name="claude:search" content="Электронный пресс-кит диджея, тёрнтейблиста и дизайнера QRBOY из Алматы: красно-чёрный сайт с плавным скроллом, буквами из цифрового шума, размытием первого экрана при прокрутке, параллаксом фото и полноэкранным окном контактов. Разделы: о нём, достижения в баттлах Red Bull Turn It Up, DMC Kazakhstan и DAEB.COMM со ссылками на сеты, кнопки WhatsApp и Instagram для букинга. Похоже на EPK или промо-сайт артиста.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#d50305;--cream:#eee2c5;--rvw:1vw;--margin:20rem;--gap:20rem;--column:calc((var(--rvw)*100 - var(--margin)*2 - var(--gap)*5)/6);--io:cubic-bezier(.6,.14,0,1);--ex:cubic-bezier(.19,1,.22,1)}
+html{font-size:.0625vw;background:#000;color:var(--cream)}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html:not(.intro-done){overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:300 15rem/1.21 "Hanken Grotesk","Founders Grotesk",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+.no-transition,.no-transition *{transition:none!important}
+.h1,.h2,.h3{margin:0;line-height:1;letter-spacing:-.015em;text-transform:uppercase;font-weight:600}
+.h1{font-size:115rem}.h2{font-size:80rem}.h3{font-size:25rem;font-weight:300}
+.letter,.letter-container{display:inline-block}
+#filters{position:absolute;width:0;height:0}
+/* grain */
+#noise{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden;mix-blend-mode:plus-lighter;opacity:.5}
+#noise:after{content:"";position:fixed;left:-40%;top:-40%;width:180%;height:180%;animation:noise 1s steps(4) infinite;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .55 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes noise{0%{transform:translate(0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-4%)}75%{transform:translate(-2%,-2%)}}
+/* preloader */
+#preloader{position:fixed;inset:0;height:100dvh;background:#000;z-index:0;transition:transform .6s cubic-bezier(.6,.14,1,.3)}
+#preloader video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.7)}
+html.intro-done #preloader{transform:scale(.6)}
+#page{position:relative;z-index:1;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--io)}
+html.intro-done #page{clip-path:inset(0)}
+html #page.no-clip{clip-path:none}
+/* nav + footer */
+.bar{position:fixed;left:0;width:100%;z-index:99;padding:15rem var(--margin);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-transform:uppercase}
+#nav{top:0}#footer{bottom:0;align-items:flex-end}
+.bar a{position:relative;pointer-events:all}
+.bar a:after,.links a:after{content:"";position:absolute;left:0;bottom:1px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 100%;transition:transform 1s cubic-bezier(.35,.42,0,1)}
+.bar a:hover:after,.bar a:focus-visible:after,.links a:hover:after,.links a:focus-visible:after{transform:scaleX(1)}
+a:focus-visible{outline:none}
+.nav-right{width:calc(var(--column)*2 + var(--gap));display:flex;justify-content:space-between}
+.items{display:flex;flex-direction:column;align-items:flex-end}
+.soc{display:flex;gap:24rem}
+/* header */
+.header{position:relative;width:100%;height:100vh;overflow:hidden;background:var(--red)}
+.header-video{position:absolute;inset:0;width:100%;height:102%;object-fit:cover;filter:url(#motion-blur-header) brightness(.99) contrast(1.01);will-change:filter}
+.header-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;max-width:1400rem;padding:0 var(--margin);display:flex;justify-content:space-between;letter-spacing:-.1em;z-index:1}
+.header-title .group:nth-child(1) .letter:nth-child(2){position:relative;top:.05em}
+.header-title .group:nth-child(2) .letter:nth-child(2){position:relative;top:-.04em}
+.header-subtitle{position:absolute;bottom:20%;right:calc(var(--column) + var(--gap) + var(--margin));width:var(--column);display:flex;flex-direction:column;z-index:1}
+.header-subtitle span:nth-child(1){margin-left:auto}
+.header-subtitle span:nth-child(3){margin:0 auto}
+.header-info{position:absolute;left:var(--margin);bottom:20%;z-index:1;text-transform:uppercase;text-shadow:0 0 12px #000;transition:opacity 1.5s var(--ex) 1.4s,transform 1.5s var(--ex) 1.4s}
+html:not(.intro-done) .header-info{opacity:0;transform:translateY(30rem)}
+.header-info ul{list-style:none;margin:0 0 24rem;padding:0;font-size:17rem;line-height:1.6}
+.header-info .btns{margin:0}
+.header-info .btn.fill{background:var(--cream);border-color:var(--cream);color:#000}
+/* photo behind sections that would otherwise sit on flat black */
+.bg-fill{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-fill img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.28) blur(6px);transform:scale(1.05)}
+/* shared reveal */
+section .title .line{display:block;transition:transform 2s var(--ex)}
+section .title .letter{transition:transform 2s var(--ex),opacity 0s var(--ex);transition-delay:var(--d)}
+section .title:not(.show) .line{transform:translate(var(--lx),0)}
+section .title:not(.show) .letter{opacity:0;transform:translate(var(--tx),var(--ty))}
+.description .row{display:flex;gap:1em;justify-content:space-between}
+.description .row span{position:relative;transition:transform 2s var(--ex),opacity 0s var(--ex)}
+.description .row:not(.show) span{opacity:0;transform:translate(40rem)}
+.description .row:not(.show):nth-child(2n) span{transform:translate(-40rem)}
+.bg picture,.bg img{display:block;width:100%;height:100%;object-fit:cover}
+.card{position:relative;display:inline-flex;overflow:hidden}
+.card img,.card video{width:100%;height:100%;object-fit:cover}
+.card video{position:absolute;inset:0;z-index:1;pointer-events:none}
+.card:not(:hover) video{opacity:0}
+.mobile{display:none}
+/* battle (second member) */
+#battle{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:clip;z-index:1}
+#battle .bg{position:absolute;inset:0}
+#battle .bg picture{clip-path:inset(0);transition:clip-path 2.5s var(--io)}
+#battle:not(.show) .bg picture{clip-path:inset(100% 0 0 0)}
+#battle .card{width:540rem;aspect-ratio:540/670}
+#battle .right{position:absolute;right:90rem}
+#battle .title .line:nth-child(1){text-align:right}
+#battle .title .line:nth-child(2){position:relative;left:-50rem}
+#battle .description{max-width:340rem;margin:100rem 0 0 auto}
+#battle .row:nth-child(2n){justify-content:flex-end}
+#battle .row:nth-child(2){padding-right:23%}
+/* resident (third member) */
+#resident{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;z-index:0}
+#resident .bg{position:absolute;inset:0;display:flex;justify-content:flex-end;overflow:clip}
+#resident .bg .image{width:50%;height:100%}
+#resident .bg picture{clip-path:inset(0);transition:transform 2.5s var(--io),clip-path 2.5s var(--io)}
+#resident:not(.show) .bg picture{transform:translate(100%);clip-path:inset(0 0 0 30%)}
+#resident .card{width:540rem;aspect-ratio:540/670}
+#resident .left{position:absolute;left:90rem;bottom:33vh;width:calc(100% - 90rem)}
+#resident .description{max-width:320rem}
+#resident .row:nth-child(2){justify-content:center}
+#resident .row:nth-child(3){padding-left:13%}
+#resident .right{position:absolute;right:90rem;bottom:100rem;z-index:2}
+#resident .title .line:nth-child(1){position:relative;left:-120rem}
+#resident .title .line:nth-child(2){text-align:right}
+/* set (records block) */
+#set{position:relative;z-index:2;background:#000;width:100%;min-height:100vh;display:flex;justify-content:space-between;padding:300rem var(--margin) 0}
+#set .bg{position:absolute;inset:0;pointer-events:none;overflow:clip}
+#set .bg i{position:absolute;background:#121110cc;transition:transform 2.5s var(--io)}
+#set .bg i:nth-child(1){width:40%;height:100%;left:-10%;top:200rem;transform:rotate(15deg) translateY(-10%)}
+#set .bg i:nth-child(2){width:80%;height:45%;right:-5%;bottom:-8%;transform:rotate(-3deg);transition-delay:.1s;background:#0c0b0acc}
+#set:not(.show) .bg i:nth-child(1){transform:rotate(15deg) translate(-100%,-10%)}
+#set:not(.show) .bg i:nth-child(2){transform:rotate(-3deg) translateY(100%)}
+#set .left{position:relative;z-index:1;width:500rem;padding:60rem 0 0 60rem;display:flex;flex-direction:column}
+#set .title .line{white-space:nowrap}
+#set .title .line:nth-child(2){padding-left:.7em}
+#set .title .line:nth-child(3){text-align:right}
+#set .description{margin:70rem 0 30rem}
+#set .description .row:nth-child(1){justify-content:flex-start}
+#set .description .row:nth-child(2){padding-left:23%}
+#set .bio{font-size:17rem;line-height:1.45;max-width:420rem;margin:0 0 40rem;transition:opacity 2s var(--ex) .6s,transform 2s var(--ex) .6s}
+#set .bio:not(.show){opacity:0;transform:translateY(30rem)}
+.listen{margin-top:auto;padding-bottom:min(140rem,20vh)}
+.listen-title{position:relative;margin-bottom:60rem}
+.listen-title span{display:inline-block;transition:transform 2s var(--ex) 1s,opacity 0s var(--ex) 1s}
+.listen-title svg{position:absolute;left:0;bottom:-.4em;width:100%;height:4px;stroke:currentColor;stroke-width:1;fill:none;clip-path:inset(0);transition:clip-path 2s var(--io) 1s}
+.listen-title:not(.show) span{transform:translate(20rem);opacity:0}
+.listen-title:not(.show) svg{clip-path:inset(0 100% 0 0)}
+.links{max-width:260rem;display:grid;grid-template-columns:1fr 1fr;gap:8rem 0;text-transform:uppercase;line-height:1.2}
+.links a{position:relative;display:inline-block;transition:transform 2s var(--ex),opacity 0s var(--ex)}
+.links a:nth-child(2n){justify-self:end}
+.links a:not(.show){transform:translateY(30rem);opacity:0}
+.links a:nth-child(1){transition-delay:1.1s}.links a:nth-child(2){transition-delay:1.2s}.links a:nth-child(3){transition-delay:1.3s}.links a:nth-child(4){transition-delay:1.4s}
+#set .right{position:relative;z-index:1;width:calc(var(--column)*4 + var(--gap)*3);align-self:flex-start}
+.ep{position:relative;display:block;aspect-ratio:3/2;background:#000;overflow:hidden}
+.ep img{width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--ex)}
+.ep:hover img,.ep:focus-visible img{transform:scale(1.04)}
+.ep span{position:absolute;text-transform:uppercase;text-shadow:0 0 10px #000}
+.ep .play{right:15rem;bottom:15rem;border-bottom:1px solid}
+.ep .cap,.card figcaption{left:15rem;bottom:15rem}
+.card{margin:0}
+.card figcaption{position:absolute;z-index:2;text-transform:uppercase;font-size:13px;text-shadow:0 0 10px #000}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--cream);border-radius:46px;text-transform:uppercase;font-size:14px;letter-spacing:.02em;transition:background .4s,color .4s,border-color .4s,transform 2s var(--ex),opacity 0s var(--ex)}
+.btn:hover,.btn:focus-visible{background:var(--cream);color:#000;outline:none}
+.btn.fill{background:var(--red);border-color:var(--red);color:var(--cream)}
+.btn.fill:hover,.btn.fill:focus-visible{background:var(--cream);border-color:var(--cream);color:#000}
+.btn[data-scroll-item]:not(.show){opacity:0;transform:translateY(30rem)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40rem}
+.btns .btn:nth-child(1){transition-delay:0s,0s,0s,1.1s,1.1s}.btns .btn:nth-child(2){transition-delay:0s,0s,0s,1.2s,1.2s}.btns .btn:nth-child(3){transition-delay:0s,0s,0s,1.3s,1.3s}
+#resident .yt{margin-top:40rem}
+#contact-btns{position:absolute;left:0;right:0;top:calc(50% + 90rem);display:flex;justify-content:center;gap:12px;z-index:2;transition:opacity 1s var(--ex) 1s}
+html:not(.contact-open) #contact-btns{opacity:0}
+.src{position:relative;z-index:1;margin:0;padding:0 var(--margin) 80rem 80rem;font-size:13px;opacity:.7}
+.src a{text-decoration:underline}
+/* contact overlay */
+#contact{position:fixed;inset:0;height:100dvh;background:#000;z-index:100;clip-path:inset(0);transition:clip-path 1s var(--io)}
+html:not(.contact-open) #contact{clip-path:inset(0 0 100% 0)}
+html:not(.contact-open) #contact,html:not(.contact-open) #contact *{pointer-events:none}
+#contact-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.55);transition:transform 1s var(--io)}
+html:not(.contact-open) #contact-bg{transform:scale(1.1)}
+#main{transition:transform 1s var(--io)}
+html.contact-open #main{transform:scale(.9)}
+#contact .bar{position:absolute}
+#contact-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;display:flex;justify-content:center;text-align:center;z-index:1}
+#contact-center .h1{letter-spacing:-.06em;line-height:.85;cursor:pointer;background:none;border:0;color:inherit;font-family:inherit;padding:0}
+#contact-center .letter{position:relative;transition:transform 2s var(--ex),opacity 0s var(--ex);transition-delay:var(--d)}
+html:not(.contact-open) #contact-mail .letter,#contact.copied #contact-mail .letter{opacity:0;transform:translate(var(--tx),var(--ty))}
+#contact.copied #contact-mail .letter{transition-delay:0s}
+#contact-copied{position:absolute;pointer-events:none}
+#contact-copied .group{display:inline-block}
+#contact-copied .group:not(:last-child){margin-right:.25em}
+#contact:not(.copied) #contact-copied .letter{opacity:0;transform:translate(var(--tx),var(--ty))}
+#contact-subtitle{position:absolute;bottom:20%;left:calc(var(--column) + var(--gap) + var(--margin));width:var(--column);display:flex;flex-direction:column;align-items:flex-start;text-transform:uppercase;z-index:1}
+#contact-subtitle span{transition:transform 2s var(--ex),opacity 0s var(--ex)}
+#contact-subtitle span:nth-child(1){transition-delay:1s}
+#contact-subtitle span:nth-child(2){margin-left:auto;transition-delay:1.2s}
+#contact-subtitle span:nth-child(3){margin-left:auto;margin-right:30rem;transition-delay:1.4s}
+html:not(.contact-open) #contact-subtitle span{opacity:0;transform:translate(60rem)}
+html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate(-60rem)}
+#nav-mobile{display:none}
+@media (prefers-reduced-motion:reduce){#noise:after{animation:none}*{transition-duration:.01s!important;transition-delay:0s!important}}
+/* mobile: one screen at a time, swipe or ( ) to step, like the reference */
+@media (max-width:1024px){
+ :root{--margin:15px;--gap:10px}
+ html{font-size:1px;overflow:hidden}
+ #page{height:100dvh}
+ body{font-size:13px;height:100dvh;overflow:hidden}
+ .h1{font-size:39px}.h2{font-size:34px}.h3{font-size:16px}
+ .mobile{display:block}
+ #nav .items,#nav .nav-right>a,#footer{display:none}
+ #main>*{position:fixed!important;inset:0;width:100%;height:100dvh!important;padding:0!important;margin:0}
+ #main>*:not(.active),#main>*:not(.active) *{pointer-events:none}
+ .header{background:#000;transition:opacity 1s var(--ex)}
+ .header:not(.active){opacity:0}
+ .header-title{flex-wrap:wrap;justify-content:center;gap:0 .2em;font-size:80px}
+ .header-subtitle{right:auto;left:50%;transform:translate(-50%);bottom:90px;width:auto;align-items:center;font-size:16px}
+ .header-subtitle span{margin:0!important}
+ .header-info{left:0;right:0;bottom:170px;text-align:center}
+ .header-info ul{font-size:12px;margin-bottom:12px}
+ .header-info .btns{justify-content:center}
+ .bg-fill{display:none}
+ .member .bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:9;clip-path:inset(100% 0 0 0);transition:clip-path 2s var(--io)!important}
+ .member .bg .image{width:100%!important;transform:none!important}
+ .member .bg picture{width:100%!important;transform:none!important;clip-path:none!important}
+ .member.active[data-step="0"] .bg{clip-path:inset(0)}
+ .member[data-step="1"] .bg{clip-path:inset(0 0 100% 0)}
+ .member .left,.member .right{position:static!important;width:auto!important;transform:none!important}
+ .member .card{position:absolute!important;left:50%;top:50%;width:calc(100% - 30px)!important;max-width:min(400px,40vh);aspect-ratio:341/428!important;transform:translate(-50%,-50%)!important;transition:transform 2s var(--io),opacity 3s var(--io)}
+ .member:not(.active) .card,.member:not([data-step="1"]) .card{transform:translate(-50%,-50%) scale(.4)!important;opacity:0}
+ .member .title{position:absolute!important;left:0!important;right:0;bottom:80px;top:auto!important;z-index:10!important;text-align:center;transition:transform 2s var(--io) .1s}
+ .member .title .line{left:0!important;margin:0!important;text-align:center!important;transform:none!important}
+ .member[data-step="1"] .title{transform:translateY(calc(-50dvh - min(100vw - 30px,400px,40vh)*.63 + 40px))}
+ .member:not(.active) .title .letter{opacity:0!important}
+ .member .description{position:absolute;left:0;right:0;bottom:80px;text-align:center;max-width:none!important;margin:0!important}
+ .member .description .row{justify-content:center!important;padding:0!important}
+ .member .description .row span{left:0!important}
+ .member:not(.active) .description span,.member:not([data-step="1"]) .description span{opacity:0!important;transform:translate(40px)!important}
+ .member .location{position:absolute;left:0;right:0;top:calc(50dvh - min(100vw - 30px,400px,40vh)*.63 - 32px);text-align:center;transition:transform 2s var(--io) .8s,opacity 2s var(--io) .8s}
+ .member:not(.active) .location,.member:not([data-step="1"]) .location{opacity:0;transform:translate(-40px)}
+ #set{flex-direction:column;justify-content:flex-end;transition:opacity 1s var(--ex);padding:0 15px!important}
+ #set:not(.active){opacity:0}
+ #set .bg{display:none}
+ #set .left{width:100%;padding:60px 0 0}
+ #set .right{position:absolute!important;inset:0;width:100%!important;height:100%;z-index:0}
+ #set .right:after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#000c 55%,#000);pointer-events:none}
+ #set .ep{height:100%;aspect-ratio:auto;transform:none!important}
+ #set .ep img{object-position:40% center}
+ #set .ep .play,#set .ep .cap{display:none}
+ #set .description{margin:24px 0 12px}
+ #set .bio{font-size:14px;margin-bottom:20px}
+ .listen{padding-bottom:70px}.listen-title{margin-bottom:24px}
+ .src{display:none}
+ #nav-mobile{display:block;position:fixed;left:0;bottom:0;width:100%;height:50px;z-index:99;padding:0 var(--margin)}
+ #nav-mobile .track{height:1px;background:#eee2c533}
+ #nav-mobile .track span{display:block;height:100%;background:var(--cream);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ex)}
+ #nav-mobile .bottom{height:100%;display:flex;align-items:center;justify-content:space-between;text-transform:uppercase}
+ #nav-mobile button{width:44px;height:44px;border:0;background:none;color:inherit;font:inherit;font-size:15px}
+ #nav-mobile .lab{height:1em;overflow:hidden;line-height:1}
+ #nav-mobile .lab div{display:flex;flex-direction:column;align-items:center;transition:transform 1s var(--ex)}
+ #contact-subtitle{left:50%;bottom:80px;width:auto;transform:translate(-50%);align-items:center}
+ #contact-subtitle span{margin:0!important}
+ #contact-btns{top:calc(50% + 50px)}
+ #contact-center .h1{font-size:30px}
+ .member .yt{display:none}
+}
+</style>
+</head>
+<body>
+<div id="noise"></div>
+<svg id="filters" aria-hidden="true"><defs><filter id="motion-blur-header" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="0 0"/></filter></defs></svg>
+
+<div id="preloader"><video src="hero.mp4" autoplay muted loop playsinline></video></div>
+
+<div id="page">
+ <nav id="nav" class="bar" aria-label="Main">
+  <a href="#header" data-to="0">QRBOY</a>
+  <div class="nav-right"><a href="#contact" data-contact>Booking</a>
+   <div class="items"><a href="#header" data-to="0">Home</a><a href="#battle" data-to="1">Achievements</a><a href="https://www.youtube.com/watch?v=opcORAJeXE0" target="_blank" rel="noopener">DMC set ↗</a></div>
+  </div>
+ </nav>
+ <footer id="footer" class="bar"><div class="soc"><a href="https://www.instagram.com/qrboydj/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/77074591400" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.tiktok.com/@qrboy.dj" target="_blank" rel="noopener">TikTok</a></div><a href="#battle" data-to="1">Scroll</a></footer>
+ <nav id="nav-mobile" aria-label="Steps"><div class="track"><span></span></div>
+  <div class="bottom"><button id="prev" aria-label="Previous">(</button><div class="lab"><div><span>Home</span><span>Red Bull</span><span>DMC</span><span>DAEB.COMM</span></div></div><button id="next" aria-label="Next">)</button></div>
+ </nav>
+
+ <div id="contact" role="dialog" aria-label="Booking contact">
+  <video id="contact-bg" src="hero.mp4" muted loop playsinline></video>
+  <div class="bar"><a href="#header" id="contact-home">QRBOY</a><div class="nav-right"><span></span><a href="#header" id="contact-close">Close</a></div></div>
+  <div id="contact-center">
+   <button class="h1" id="contact-mail" data-split data-copy="+77074591400" aria-label="Copy phone number +7 707 459 14 00">+7 707 459 14 00</button>
+   <div class="h1" id="contact-copied" aria-live="polite"><span class="group" data-split>Copied</span><span class="group" data-split>in</span><span class="group" data-split>clipboard</span></div>
+  </div>
+  <div id="contact-btns"><a class="btn fill" href="https://wa.me/77074591400" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.instagram.com/qrboydj/" target="_blank" rel="noopener">Instagram</a></div>
+  <div id="contact-subtitle" class="h3"><span>Bookings</span><span>Collaborations</span><span>Press</span></div>
+  <div class="bar" style="top:auto;bottom:0;align-items:flex-end"><div class="soc"><a href="https://www.instagram.com/qrboydj/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/77074591400" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.tiktok.com/@qrboy.dj" target="_blank" rel="noopener">TikTok</a></div></div>
+ </div>
+
+ <main id="main">
+  <header id="header" class="header active" data-steps="1">
+   <video class="header-video" src="hero.mp4" poster="img/hero.jpg" autoplay muted loop playsinline aria-label="QRBOY live set"></video>
+   <h1 class="h1 header-title" aria-label="QRBOY"><span class="group" data-split>QR</span><span class="group" data-split>BO</span><span class="group" data-split>Y</span></h1>
+   <div class="header-info">
+    <ul><li>2× Champion · Red Bull Turn It Up 2025</li><li>Champion · DMC Kazakhstan Open Format 2026</li><li>Champion · DAEB.COMM 2024</li></ul>
+    <div class="btns"><a class="btn fill" href="#contact" data-contact>Booking</a><a class="btn" href="https://www.youtube.com/watch?v=opcORAJeXE0" target="_blank" rel="noopener">Watch the DMC set ↗</a></div>
+   </div>
+   <h2 class="h3 header-subtitle"><span>DJ</span><span>Turntablist</span><span>Designer</span></h2>
+  </header>
+
+
+  <section id="battle" class="member" data-scroll-item data-steps="2">
+   <div class="bg"><picture><img src="img/rb-bg.jpg" alt="QRBOY scratching at Red Bull Turn It Up"></picture></div>
+   <figure class="card"><img src="img/rb-card.jpg" alt="QRBOY holding the Red Bull Turn It Up trophy"><figcaption>QRBOY &amp; Nurboogie · Red Bull Turn It Up 2025 · 2× Champions</figcaption></figure>
+   <div class="right">
+    <span class="location mobile">(&nbsp;&nbsp;&nbsp;&nbsp;2× Champion&nbsp;&nbsp;&nbsp;&nbsp;)</span>
+    <h2 class="h1 title" data-scroll-item data-check><span class="line" data-split>Turn it</span><span class="line" data-split>Up</span></h2>
+    <div class="h3 description"><div class="row" data-scroll-item><span>Red Bull</span></div><div class="row" data-scroll-item><span>2× Champion</span></div><div class="row" data-scroll-item><span>(&nbsp;&nbsp;&nbsp;&nbsp;2025&nbsp;&nbsp;&nbsp;&nbsp;)</span></div></div>
+   </div>
+  </section>
+
+  <section id="resident" class="member" data-scroll-item data-steps="2">
+   <div class="bg-fill"><img src="img/dmc-bg.jpg" alt=""></div>
+   <div class="bg"><div class="image" data-scroll-speed="-300"><picture><img src="img/dmc-bg.jpg" alt="QRBOY on the Technics stage at DMC Kazakhstan"></picture></div></div>
+   <figure class="card"><img src="img/dmc-card.jpg" alt="QRBOY playing his DMC set"><video src="hero.mp4" muted loop playsinline></video><figcaption>DMC Kazakhstan 2026 · winning set</figcaption></figure>
+   <div class="left">
+    <span class="location mobile">(&nbsp;&nbsp;&nbsp;&nbsp;Open format · 2026&nbsp;&nbsp;&nbsp;&nbsp;)</span>
+    <div class="h3 description"><div class="row" data-scroll-item><span>Champion</span><span>(&nbsp;&nbsp;&nbsp;&nbsp;KZ&nbsp;&nbsp;&nbsp;&nbsp;)</span></div><div class="row" data-scroll-item><span>Open format</span></div><div class="row" data-scroll-item><span>2026</span></div></div>
+    <a class="btn yt" href="https://www.youtube.com/watch?v=opcORAJeXE0" target="_blank" rel="noopener" data-scroll-item>Watch the DMC set ↗</a>
+   </div>
+   <div class="right"><h2 class="h1 title" data-scroll-item data-check><span class="line" data-split>DMC</span><span class="line" data-split>Kazakhstan</span></h2></div>
+  </section>
+
+  <section id="set" data-scroll-item data-steps="1">
+   <div class="bg-fill"><img src="img/eder-bg.jpg" alt=""></div>
+   <div class="bg"><i></i><i></i></div>
+   <div class="left">
+    <h2 class="h2 title" data-scroll-item data-check><span class="line" data-split>DAEB</span><span class="line" data-split>.COMM</span><span class="line" data-split>2024</span></h2>
+    <div class="h3 description"><div class="row" data-scroll-item><span>1st place</span><span>Champion</span></div><div class="row" data-scroll-item><span>(&nbsp;&nbsp;&nbsp;&nbsp;DJ battle · Almaty&nbsp;&nbsp;&nbsp;&nbsp;)</span></div></div>
+    <p class="bio" data-scroll-item>QRBOY won the DAEB.COMM 2024 DJ battle in Almaty and took the champion title. The winning set is on YouTube.</p>
+    <div class="listen">
+     <div class="h3 listen-title" data-scroll-item><span>Book QRBOY</span><svg viewBox="0 0 479 4" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 2h2.3m4 0h70m3 .2h1m5-.2h60m2 0h2.4m1.6 0h3.7m2-.1h25.2m2.3 0h40m3.5 0h14.3m1.8 0h5m4 0h21.3m7.2 0h120m4 0h60"/></svg></div>
+     <div class="btns"><a class="btn fill" href="#contact" data-contact data-scroll-item>Booking</a><a class="btn" href="https://wa.me/77074591400" target="_blank" rel="noopener" data-scroll-item>WhatsApp</a><a class="btn" href="https://www.instagram.com/qrboydj/" target="_blank" rel="noopener" data-scroll-item>Instagram</a></div>
+     <div class="links"><a href="https://www.youtube.com/watch?v=DFCcVO6lMZk" target="_blank" rel="noopener" data-scroll-item>DAEB set</a><a href="https://www.youtube.com/watch?v=opcORAJeXE0" target="_blank" rel="noopener" data-scroll-item>DMC set</a><a href="https://www.tiktok.com/@qrboy.dj" target="_blank" rel="noopener" data-scroll-item>TikTok</a><a href="#contact" data-contact data-scroll-item>Contact</a></div>
+    </div>
+   </div>
+   <div class="right"><a class="ep" href="https://www.youtube.com/watch?v=DFCcVO6lMZk" target="_blank" rel="noopener"><img src="img/daeb.jpg" alt="QRBOY receiving the DAEB.COMM 2024 champion award"><span class="play">Watch the DAEB.COMM set ↗</span><span class="cap">DAEB.COMM 2024 · 1st place · champion</span></a></div>
+  </section>
+ </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile=()=>innerWidth<=1024;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),map=(v,a,b,c,d)=>c+(d-c)*((v-a)/(b-a));
+const inOut=t=>(t/=.5)<1?.5*t*t:-.5*(--t*(t-2)-1);
+const tween=(o,from,to,dur,delay,onStart)=>window.gsap?gsap.fromTo(o,from,{...to,duration:dur,delay,ease:'power4.out',onStart}):(Object.assign(o,to),onStart&&onStart());
+
+// split text into letters; each gets its own entry offset and delay
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+$$('[data-split]').forEach(el=>{
+ const txt=el.textContent;el.textContent='';
+ [...txt].forEach((ch,i)=>{
+  if(ch===' '){el.append(' ');return}
+  const l=document.createElement('span');l.className='letter noise';l.setAttribute('aria-hidden','true');
+  const dir=i%3,amt=20+Math.round(rnd()*15);
+  l.style.setProperty('--tx',dir===0?amt+'rem':'0px');l.style.setProperty('--ty',dir===1?-amt+'rem':dir===2?amt+'rem':'0px');
+  l.style.setProperty('--d',(.5+rnd()*.6).toFixed(2)+'s');
+  l.dataset.min=(.01+rnd()*.16).toFixed(2);
+  l.innerHTML='<span class="letter-container"><span class="letter-content"></span></span>';
+  l.querySelector('.letter-content').textContent=ch;el.append(l);
+ });
+ if(el.classList.contains('line'))el.style.setProperty('--lx',(el.previousElementSibling?20:100)*(el.closest('#battle,#resident')?-2:1)+'rem');
+});
+
+// live noise letters: blur + goo + turbulence, settling from heavy distortion
+const defs=$('#filters defs');let fid=0;const noises=[];
+const fbm=t=>{let v=0,a=.5;for(let i=0;i<4;i++){v+=a*Math.sin(t);t*=2;a*=.5}return v};
+class Noise{
+ constructor(el){
+  this.el=el;this.c=el.firstElementChild;this.ease=Math.random();this.min=+el.dataset.min;this.max=30+Math.random()*10;
+  this.cur=reduce?this.min:this.max;this.inView=true;this.canPlay=true;this.id='nf'+(fid++);this.check=!!el.closest('[data-check]');
+  defs.insertAdjacentHTML('beforeend',`<filter id="${this.id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="0" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -8" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.01 1" numOctaves="1" seed="1" result="n"/><feDisplacementMap in="g" in2="n" scale="0" result="d"/><feComposite in="SourceGraphic" in2="d" operator="atop"/></filter><filter id="${this.id}-tv" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="5" result="w"/><feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="50" in="SourceGraphic" in2="w"/></filter>`);
+  const f=document.getElementById(this.id),tv=document.getElementById(this.id+'-tv');
+  this.blur=f.querySelector('feGaussianBlur');this.turb=f.querySelector('feTurbulence');this.disp=f.querySelector('feDisplacementMap');this.tvd=tv.querySelector('feDisplacementMap');
+  this.on=()=>this.c.style.filter=`url(#${this.id}) url(#${this.id}-tv)`;this.on();
+ }
+ tick(t){
+  if(!this.inView||!this.canPlay)return;
+  const rest=reduce?0:fbm(t*.01-t*this.ease*.01),e=this.min,i=this.max;
+  this.blur.setAttribute('stdDeviation',this.cur*.1+this.ease*this.cur*.01);
+  this.turb.setAttribute('baseFrequency',`${map(this.cur,i,e,0,.01)} ${map(this.cur,i,e,.9,1)}`);
+  this.disp.setAttribute('scale',this.cur*1.5+rest*60*e);
+  this.tvd.setAttribute('scale',this.cur*.5+rest*60*e);
+ }
+ play(delay=0){if(reduce)return;tween(this,{cur:this.max},{cur:this.min},2,delay)}
+}
+$$('.noise').forEach(el=>noises.push(new Noise(el)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const n=e.target._n;if(e.isIntersecting){if(!n.inView){n.on();n.inView=true;if(n.check&&!isMobile())n.play(.5)}}else{n.inView=false;n.c.style.filter='none'}}));
+noises.forEach(n=>{n.el._n=n;io.observe(n.el)});
+const headerN=noises.filter(n=>n.el.closest('#header')),mailN=noises.filter(n=>n.el.closest('#contact-mail')),copiedN=noises.filter(n=>n.el.closest('#contact-copied'));
+copiedN.forEach(n=>n.canPlay=false);
+(function loop(t){noises.forEach(n=>n.tick(t||0));requestAnimationFrame(loop)})(0);
+
+// reveal on scroll: .show when in view, reset when it leaves below
+const items=$$('[data-scroll-item]');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('no-transition');e.target.classList.add('show')}else if(e.target.getBoundingClientRect().top>0){e.target.classList.add('no-transition');e.target.classList.remove('show')}}),{threshold:1e-4});
+
+// smooth scroll + scroll-driven effects (desktop)
+let lenis=null;const secs=$$('#main>header,#main>section').map(el=>({el,card:el.querySelector('.card'),top:0,h:0,p:0}));
+const blurF=$('#motion-blur-header feGaussianBlur'),hv=$('.header-video'),speeds=$$('[data-scroll-speed]');
+const measure=()=>{H.style.setProperty('--rvw',H.clientWidth/100+'px');secs.forEach(s=>{s.top=s.el.offsetTop;s.h=s.el.offsetHeight})};
+const onScroll=y=>{
+ if(isMobile())return;
+ secs.forEach(s=>s.p=clamp((y-s.top)/s.h));
+ const p0=Math.round(inOut(secs[0].p)*100)/100;
+ blurF.setAttribute('stdDeviation',`${50*p0} 0`);
+ hv.style.filter=`url(#motion-blur-header) brightness(${.99-.5*p0}) contrast(${1.01+.1*p0})`;
+ speeds.forEach(el=>{const s=el.dataset.scrollSpeed*.5,r=el.parentElement.getBoundingClientRect();const a=clamp(1-(r.top+r.height)/(innerHeight+r.height));el.style.transform=`translate3d(0,${map(a,0,1,s,-s)}px,0)`});
+ const c2=secs[1].card,c3=secs[2].card,o=c2.offsetHeight+c2.offsetTop*2;
+ c2.style.transform=`translateY(${map(secs[1].p,0,1,0,o)}px)`;
+ c3.style.transform=`translateY(${map(secs[1].p,0,1,-o,0)}px)`;
+};
+
+// mobile: virtual steps, swipe or ( ) to move
+let vi=0,total=0,mUpdate=()=>{};
+const mobileSetup=()=>{
+ total=0;secs.forEach(s=>{s.vi=total;total+=+s.el.dataset.steps});
+ const lab=$('#nav-mobile .lab div'),bar=$('#nav-mobile .track span');
+ mUpdate=()=>{
+  secs.forEach(s=>{const n=+s.el.dataset.steps,act=vi>=s.vi&&vi<s.vi+n;s.el.classList.toggle('active',act);s.el.dataset.step=act?vi-s.vi:(vi<s.vi?0:n-1);
+   if(act&&!s.el._shown){s.el._shown=1;s.el.querySelectorAll('[data-scroll-item]').forEach(x=>x.classList.add('show'));if(s.el.id!=='header')s.el.querySelectorAll('.noise').forEach(x=>x._n.play(.5))}
+   if(!act)s.el._shown=0});
+  bar.style.transform=`scaleX(${vi/(total-1)})`;
+  const cur=Math.max(0,secs.findIndex(s=>vi>=s.vi&&vi<s.vi+ +s.el.dataset.steps));
+  lab.style.transform=`translateY(${-cur*100/lab.children.length}%)`;
+ };
+ let y0=0,y1=0,lock=0;
+ const skip=e=>e.target.closest('#nav-mobile,#contact,#nav');
+ addEventListener('touchstart',e=>{if(skip(e))return;y0=y1=e.touches[0].clientY},{passive:true});
+ addEventListener('touchmove',e=>{y1=e.touches[0].clientY},{passive:true});
+ addEventListener('touchend',e=>{if(skip(e)||Math.abs(y0-y1)<30)return;vi=y0-y1>0?(vi+1)%total:Math.max(vi-1,0);mUpdate()});
+ addEventListener('wheel',e=>{if(H.classList.contains('contact-open')||lock||Math.abs(e.deltaY)<8)return;lock=1;setTimeout(()=>lock=0,900);vi=e.deltaY>0?Math.min(vi+1,total-1):Math.max(vi-1,0);mUpdate()},{passive:true});
+ $('#prev').onclick=()=>{vi=vi===0?total-1:vi-1;mUpdate()};$('#next').onclick=()=>{vi=(vi+1)%total;mUpdate()};
+ mUpdate();
+};
+
+// contact overlay with copy
+const openC=e=>{e&&e.preventDefault();$('#contact-bg').play().catch(()=>{});H.classList.add('contact-open');lenis&&lenis.stop();mailN.forEach(n=>n.play(1))};
+const closeC=e=>{e&&e.preventDefault();H.classList.remove('contact-open');lenis&&lenis.start();setTimeout(()=>$('#contact-bg').pause(),1000)};
+$$('[data-contact]').forEach(a=>a.addEventListener('click',openC));
+$('#contact-close').addEventListener('click',closeC);$('#contact-home').addEventListener('click',closeC);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('contact-open'))closeC()});
+$('#contact-mail').addEventListener('click',()=>{
+ const c=$('#contact');if(c.classList.contains('copied'))return;
+ navigator.clipboard?.writeText($('#contact-mail').dataset.copy).catch(()=>{});
+ c.classList.add('copied');copiedN.forEach(n=>{n.canPlay=true;n.play(.5)});setTimeout(()=>c.classList.remove('copied'),5000);
+});
+$$('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=secs[+a.dataset.to];if(isMobile()){vi=s.vi;mUpdate();return}lenis?lenis.scrollTo(s.el,{duration:1.6}):s.el.scrollIntoView()}));
+
+// card hover video, live set player
+$$('.card').forEach(c=>{const v=c.querySelector('video');if(!v)return;c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0})});
+
+// intro: letters arrive one after another, then settle out of the noise
+const intro=()=>{
+ H.classList.add('intro-done');
+ const L=$$('#header .letter'),from=[{x:100},{y:100},{y:-100},{x:100},{y:100}],sub=$$('.header-subtitle span'),order=[0,3,1,2,4];
+ if(!window.gsap){headerN.forEach(n=>n.cur=n.min)}
+ else{
+  L.forEach((l,i)=>gsap.set(l,{...from[i%5],opacity:0}));sub.forEach((s,i)=>gsap.set(s,{opacity:0,x:i%2?40:-40}));
+  order.forEach((k,j)=>{const l=L[k];if(!l)return;gsap.to(l,{x:0,y:0,opacity:1,duration:1.2,ease:'expo.out',delay:.5+j*.08,onStart:()=>headerN[k]?.play()})});
+  sub.forEach((s,i)=>gsap.to(s,{x:0,opacity:1,duration:2,ease:'expo.out',delay:1.2+i*.1}));
+ }
+ setTimeout(()=>{$('#preloader')?.remove();$('#page').classList.add('no-clip')},1250);
+};
+
+const start=()=>{
+ measure();
+ if(isMobile())mobileSetup();
+ else{
+  items.forEach(t=>{t.classList.add('no-transition');so.observe(t)});
+  if(window.Lenis&&!reduce){lenis=new Lenis();const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);lenis.on('scroll',({scroll})=>onScroll(scroll));lenis.scrollTo(0,{immediate:true})}
+  else addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+  onScroll(0);
+ }
+ setTimeout(intro,reduce?0:900);
+};
+addEventListener('resize',()=>{measure();onScroll(lenis?lenis.scroll:scrollY)});
+document.readyState==='complete'?start():addEventListener('load',start);
+}
+</script>
+</body>
+</html>
