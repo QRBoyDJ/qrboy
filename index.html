@@ -185,10 +185,12 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
  body{font-size:13px;height:100dvh;overflow:hidden}
  .h1{font-size:39px}.h2{font-size:34px}.h3{font-size:16px}
  .mobile{display:block}
+ #noise{display:none}
+ .header-video{filter:none!important;will-change:auto}
  #nav .items,#nav .nav-right>a,#footer{display:none}
  #main>*{position:fixed!important;inset:0;width:100%;height:100dvh!important;padding:0!important;margin:0}
  #main>*:not(.active),#main>*:not(.active) *{pointer-events:none}
- .header{background:#000;transition:opacity 1s var(--ex)}
+ .header{background:#000;transition:opacity .5s var(--ex)}
  .header:not(.active){opacity:0}
  .header-title{flex-wrap:wrap;justify-content:center;gap:0 .2em;font-size:80px}
  .header-subtitle{right:auto;left:50%;transform:translate(-50%);bottom:90px;width:auto;align-items:center;font-size:16px}
@@ -197,15 +199,15 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
  .header-info ul{font-size:12px;margin-bottom:12px}
  .header-info .btns{justify-content:center}
  .bg-fill{display:none}
- .member .bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:9;clip-path:inset(100% 0 0 0);transition:clip-path 2s var(--io)!important}
+ .member .bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:9;clip-path:inset(100% 0 0 0);transition:clip-path .9s var(--ex)!important}
  .member .bg .image{width:100%!important;transform:none!important}
  .member .bg picture{width:100%!important;transform:none!important;clip-path:none!important}
  .member.active[data-step="0"] .bg{clip-path:inset(0)}
  .member[data-step="1"] .bg{clip-path:inset(0 0 100% 0)}
  .member .left,.member .right{position:static!important;width:auto!important;transform:none!important}
- .member .card{position:absolute!important;left:50%;top:50%;width:calc(100% - 30px)!important;max-width:min(400px,40vh);aspect-ratio:341/428!important;transform:translate(-50%,-50%)!important;transition:transform 2s var(--io),opacity 3s var(--io)}
+ .member .card{position:absolute!important;left:50%;top:50%;width:calc(100% - 30px)!important;max-width:min(400px,40vh);aspect-ratio:341/428!important;transform:translate(-50%,-50%)!important;transition:transform 1s var(--ex),opacity 1s var(--ex)}
  .member:not(.active) .card,.member:not([data-step="1"]) .card{transform:translate(-50%,-50%) scale(.4)!important;opacity:0}
- .member .title{position:absolute!important;left:0!important;right:0;bottom:80px;top:auto!important;z-index:10!important;text-align:center;transition:transform 2s var(--io) .1s}
+ .member .title{position:absolute!important;left:0!important;right:0;bottom:80px;top:auto!important;z-index:10!important;text-align:center;transition:transform 1s var(--ex)}
  .member .title .line{left:0!important;margin:0!important;text-align:center!important;transform:none!important}
  .member[data-step="1"] .title{transform:translateY(calc(-50dvh - min(100vw - 30px,400px,40vh)*.63 + 40px))}
  .member:not(.active) .title .letter{opacity:0!important}
@@ -213,9 +215,10 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
  .member .description .row{justify-content:center!important;padding:0!important}
  .member .description .row span{left:0!important}
  .member:not(.active) .description span,.member:not([data-step="1"]) .description span{opacity:0!important;transform:translate(40px)!important}
- .member .location{position:absolute;left:0;right:0;top:calc(50dvh - min(100vw - 30px,400px,40vh)*.63 - 32px);text-align:center;transition:transform 2s var(--io) .8s,opacity 2s var(--io) .8s}
+ .member .location{position:absolute;left:0;right:0;top:calc(50dvh - min(100vw - 30px,400px,40vh)*.63 - 32px);text-align:center;transition:transform 1s var(--ex) .3s,opacity 1s var(--ex) .3s}
  .member:not(.active) .location,.member:not([data-step="1"]) .location{opacity:0;transform:translate(-40px)}
- #set{flex-direction:column;justify-content:flex-end;transition:opacity 1s var(--ex);padding:0 15px!important}
+ .member:not(.active) .location,.member:not(.active) .description span{transition:none!important}
+ #set{flex-direction:column;justify-content:flex-end;transition:opacity .5s var(--ex);padding:0 15px!important}
  #set:not(.active){opacity:0}
  #set .bg{display:none}
  #set .left{width:100%;padding:60px 0 0}
@@ -240,6 +243,7 @@ html:not(.contact-open) #contact-subtitle span:nth-child(2n){transform:translate
  #contact-btns{top:calc(50% + 50px)}
  #contact-center .h1{font-size:30px}
  .member .yt{display:none}
+ section .title .letter,.description .row span,#set .bio,.links a,.btn,.listen-title span,.listen-title svg{transition-duration:.8s!important;transition-delay:0s!important}
 }
 </style>
 </head>
@@ -363,10 +367,10 @@ class Noise{
   defs.insertAdjacentHTML('beforeend',`<filter id="${this.id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="0" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -8" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.01 1" numOctaves="1" seed="1" result="n"/><feDisplacementMap in="g" in2="n" scale="0" result="d"/><feComposite in="SourceGraphic" in2="d" operator="atop"/></filter><filter id="${this.id}-tv" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="5" result="w"/><feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="50" in="SourceGraphic" in2="w"/></filter>`);
   const f=document.getElementById(this.id),tv=document.getElementById(this.id+'-tv');
   this.blur=f.querySelector('feGaussianBlur');this.turb=f.querySelector('feTurbulence');this.disp=f.querySelector('feDisplacementMap');this.tvd=tv.querySelector('feDisplacementMap');
-  this.on=()=>this.c.style.filter=`url(#${this.id}) url(#${this.id}-tv)`;this.on();
+  this.on=()=>this.c.style.filter=isMobile()?'none':`url(#${this.id}) url(#${this.id}-tv)`;this.on();
  }
  tick(t){
-  if(!this.inView||!this.canPlay)return;
+  if(!this.inView||!this.canPlay||isMobile())return;
   const rest=reduce?0:fbm(t*.01-t*this.ease*.01),e=this.min,i=this.max;
   this.blur.setAttribute('stdDeviation',this.cur*.1+this.ease*this.cur*.01);
   this.turb.setAttribute('baseFrequency',`${map(this.cur,i,e,0,.01)} ${map(this.cur,i,e,.9,1)}`);
@@ -419,7 +423,7 @@ const mobileSetup=()=>{
  const skip=e=>e.target.closest('#nav-mobile,#contact,#nav');
  addEventListener('touchstart',e=>{if(skip(e))return;y0=y1=e.touches[0].clientY},{passive:true});
  addEventListener('touchmove',e=>{y1=e.touches[0].clientY},{passive:true});
- addEventListener('touchend',e=>{if(skip(e)||Math.abs(y0-y1)<30)return;vi=y0-y1>0?(vi+1)%total:Math.max(vi-1,0);mUpdate()});
+ addEventListener('touchend',e=>{if(skip(e)||Math.abs(y0-y1)<30)return;vi=y0-y1>0?Math.min(vi+1,total-1):Math.max(vi-1,0);mUpdate()});
  addEventListener('wheel',e=>{if(H.classList.contains('contact-open')||lock||Math.abs(e.deltaY)<8)return;lock=1;setTimeout(()=>lock=0,900);vi=e.deltaY>0?Math.min(vi+1,total-1):Math.max(vi-1,0);mUpdate()},{passive:true});
  $('#prev').onclick=()=>{vi=vi===0?total-1:vi-1;mUpdate()};$('#next').onclick=()=>{vi=(vi+1)%total;mUpdate()};
  mUpdate();
